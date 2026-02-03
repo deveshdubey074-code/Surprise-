@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Georgia,serif;
+background:linear-gradient(180deg,#ffd6e8,#fff);
+overflow-x:hidden;
+}
+
+.page{
+display:none;
+min-height:100vh;
+padding:20px;
+text-align:center;
+opacity:0;
+transition:opacity .4s;
+}
+.page.active{display:block;opacity:1}
+
+h1,h2{color:#b3005e}
+
+button{
+padding:12px 26px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+transition:.3s;
+}
+
+.yes{
+background:#ff4d88;
+color:white;
+box-shadow:0 0 15px #ff99bb;
+}
+.yes:hover{transform:scale(1.05)}
+
+.no{
+background:#999;
+color:white;
+}
+
+.note{font-size:14px;color:#666}
+
+.btn-row{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-top:20px;
+}
+
+.float-heart{
+position:fixed;
+bottom:-20px;
+font-size:22px;
+animation:float 6s linear infinite;
+opacity:.4;
+}
+@keyframes float{
+to{transform:translateY(-120vh);opacity:0}
+}
+
+.gifts{
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.gift{
+width:130px;
+height:130px;
+background:#ff9fc2;
+border-radius:12px;
+position:relative;
+cursor:pointer;
+animation:shake 1.2s infinite;
+box-shadow:0 8px 20px rgba(0,0,0,.2);
+display:flex;
+align-items:flex-end;
+justify-content:center;
+padding-bottom:10px;
+font-weight:bold;
+color:#7a003d;
+}
+
+.gift:before{
+content:'';
+position:absolute;
+top:-18px;
+left:-5px;
+width:140px;
+height:30px;
+background:#ff6fa8;
+border-radius:12px;
+}
+
+@keyframes shake{
+0%,100%{transform:rotate(0)}
+25%{transform:rotate(2deg)}
+75%{transform:rotate(-2deg)}
+}
+
+.gallery{
+max-width:900px;
+margin:auto;
+}
+.gallery img{
+width:150px;
+border-radius:12px;
+margin:8px;
+transition:.4s;
+animation:fadeIn .8s ease;
+}
+.gallery img:hover{
+transform:scale(1.08);
+}
+@keyframes fadeIn{
+from{opacity:0;transform:scale(.95)}
+to{opacity:1;transform:scale(1)}
+}
+
+.letter{
+max-width:700px;
+margin:auto;
+background:#fff6e5;
+padding:20px;
+line-height:1.7;
+font-size:17px;
+text-align:left;
+}
+
+.frame{
+border:10px solid #caa472;
+padding:10px;
+background:#fffaf0;
+display:inline-block;
+}
+
+@media(max-width:600px){
+.gift{width:110px;height:110px}
+.gallery img{width:120px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- floating hearts -->
+<script>
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="float-heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*100+"%";
+h.style.animationDuration=4+Math.random()*4+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},700);
+</script>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<h1>💗 Will You Be My Valentine? 💗</h1>
+<h2>Hey, will you be my Valentine, badmoshh Baunii?</h2>
+
+<div class="btn-row">
+<button class="yes" onclick="yesClicked()">Yes 💞</button>
+<button class="no" id="noBtn">No ❌</button>
+</div>
+
+<p class="note">Please do not try to click No.</p>
+</div>
+
+<!-- THANK YOU -->
+<div class="page" id="thanks">
+<h1>Yayyy! 💗</h1>
+<h2>Thank you for being my Valentine 🥰</h2>
+</div>
+
+<!-- GIFTS -->
+<div class="page" id="p2">
+<h1>🎁 I Have Something For You 🎁</h1>
+<div class="gifts">
+<div class="gift" onclick="openGift(1)">Gift 1</div>
+<div class="gift" onclick="openGift(2)">Gift 2</div>
+<div class="gift" onclick="openGift(3)">Gift 3</div>
+</div>
+<button onclick="go('p6')">See all gifts 🎉</button>
+</div>
+
+<!-- GIFT 1 -->
+<div class="page" id="g1">
+<h1>📸 Our Memories</h1>
+<p><b>⚠️ Warning:</b> These pictures may cause smiling, blushing, and missing me.</p>
+
+<div class="gallery">
+<img src="https://i.ibb.co/MxxGFtsG/Gemini-Generated-Image-t4mlgkt4mlgkt4ml.png">
+<img src="https://i.ibb.co/jkGvWZNv/Gemini-Generated-Image-ynycpoynycpoynyc.png">
+<img src="https://i.ibb.co/2YnMbCvc/Gemini-Generated-Image-feb3u0feb3u0feb3.png">
+<img src="https://i.ibb.co/1G58krpR/IMG-20260122-WA0009.jpg">
+<img src="https://i.ibb.co/ch2d9JWn/Screenshot-2025-09-30-22-13-41-210-com-miui-mediaviewer.jpg">
+<img src="https://i.ibb.co/wrM3P33P/Gemini-Generated-Image-5wsh5u5wsh5u5wsh.png">
+<img src="https://i.ibb.co/zVsnxNTV/20250429-141529.jpg">
+<img src="https://i.ibb.co/BxnwDyR/file-000000001420522f8b3f54b02f0b93c7-conversation-id-67efdc8e-9d8c-8006-b305-abcf4f40ad50-message-i.png">
+</div>
+
+<p><i>Still scrolling? Yeah… I know, I look cute 😌</i></p>
+<button onclick="go('p2')">Back</button>
+</div>
+
+<!-- GIFT 2 -->
+<div class="page" id="g2">
+<h1>💌 From My Heart</h1>
+<div class="letter">
+Heyy Sweetheart,
+
+I still remember the day when I saw you for the very first time, two years ago. You were next to my row, and my eyes were going on you again and again. Cute pretty eyes, milk-like skin colour, lavender sweatshirt, and a cute shyness on your face. From that moment, making you mine was the biggest goal of my life, which I succeeded in getting.
+
+I still remember those days we were in class, the fear we had after knowing that everyone knows about us, the movie date, the walk, the pizza party. Everything we did was amazing. It had romance, fear, chill, thrill, an urge to know, to explore, to have fun, and we really enjoyed it.
+
+Then came long distance, but even then we didn’t give up. There were ups and downs in our relationship, a few mistakes, a few misunderstandings, and lots of fights. But I guess fights are the things which make a relationship spicy, and we fight a lot 😂😂. But we also want to make this relationship work, to stay, to be forever, and I guess we will do it.
+
+I love you a lot. Keeping the past and the misunderstandings aside, I guess you are the best thing God has given me. You are the best woman, best lady, and best partner one would have, and I feel very lucky to have you in my life. I love you a lot, and I’ll always love you blindly.
+
+Just stay with me, and keep fighting, keep shouting, keep getting angry 😂, and don’t forget to take Complan, grow some height 😂. Your chidkoklaa will always love you.
+</div>
+<button onclick="go('p2')">Back</button>
+</div>
+
+<!-- GIFT 3 -->
+<div class="page" id="g3">
+<h1>🌹 For You</h1>
+<p>Flowers, roses, virtual hugs 🤗 and Dairy Milk Silk 🍫</p>
+<button onclick="go('p2')">Back</button>
+</div>
+
+<!-- QR -->
+<div class="page" id="p6">
+<h1>Scan for Surprise 😈</h1>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=next">
+<br><br>
+<button onclick="go('p7')">Next</button>
+</div>
+
+<!-- PHUCK YOU -->
+<div class="page" id="p7">
+<img src="https://i.ibb.co/3yct6qdt/IMG-20250808-WA0024.jpg" width="260">
+<h1>Phuck You 😌</h1>
+<button onclick="go('p8')">Next</button>
+</div>
+
+<!-- FINAL -->
+<div class="page" id="p8">
+<div class="frame">
+<img src="https://i.ibb.co/0R7h67zJ/d8e90249d172c42cb4b67f5347cf3ef1.jpg" width="260">
+</div>
+<div class="letter">
+Thank you for staying till the end.  
+If you’re here, it means you chose us over anger, and that means everything to me.  
+Loving you is the one thing I never get confused about. 💗
+</div>
+</div>
+
+<script>
+function go(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function yesClicked(){
+go('thanks');
+setTimeout(()=>go('p2'),2000);
+}
+
+function openGift(n){
+if(n===1) go('g1');
+if(n===2) go('g2');
+if(n===3) go('g3');
+}
+
+const noBtn=document.getElementById("noBtn");
+function moveNo(){
+noBtn.style.transform=
+`translate(${Math.random()*70-35}px,${Math.random()*25}px) rotate(${Math.random()*10-5}deg)`;
+}
+noBtn.onmouseover=moveNo;
+noBtn.onclick=moveNo;
+</script>
+
+</body>
+</html>
